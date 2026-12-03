@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio d’El Mehdi Toughzifine, étudiant en BUT Réseaux &amp; Télécommunications à l’IUT de Béziers.">
+<title>El Mehdi Toughzifine | Portfolio R&amp;T</title>
+<style>
+:root{color-scheme:dark;--bg:#06080b;--g:#39ff88;--m:#ff4fa3;--fg:#cdeedd;--dim:#6f8f7e;--line:#173326}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+body{display:flex;flex-direction:column;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 25%,var(--bg) 80%)}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px}
+h1{font-size:18px;margin:0;color:var(--g);text-shadow:0 0 10px rgba(57,255,136,.4)}
+.sub{color:var(--dim);font-size:13px}
+button{font:inherit;font-size:13px;color:var(--m);background:var(--bg);border:1px solid var(--m);border-radius:3px;padding:3px 10px;cursor:pointer}
+button:hover,button:focus-visible{background:var(--m);color:var(--bg);outline:0}
+main{flex:1;min-height:0;display:flex}
+svg{width:100%;height:100%}
+.lk{stroke:var(--line);stroke-width:1.5;fill:none}.lk.ring{stroke-dasharray:4 6;opacity:.7}
+.lk.on{stroke:var(--g);opacity:1}
+.pk{fill:var(--g);filter:drop-shadow(0 0 4px var(--g))}
+.nd{cursor:pointer;outline:0}
+.nd rect,.hub polygon{fill:var(--bg);stroke:var(--g);stroke-width:1.5;transition:.2s}
+.nd:hover rect,.nd:focus-visible rect,.nd.sel rect{fill:#0c2a1b;stroke:var(--m);filter:drop-shadow(0 0 8px rgba(255,79,163,.6))}
+.nd text{font-family:inherit;pointer-events:none}
+.tg{fill:var(--m);font-size:11px}.nm{fill:var(--g);font-size:15px;font-weight:700}.ip{fill:var(--dim);font-size:11px}
+.hub polygon{stroke:var(--m);fill:#0c2a1b}.hub text{font-family:inherit;text-anchor:middle}
+#pn{position:fixed;z-index:5;right:18px;top:78px;bottom:48px;width:min(440px,calc(100vw - 36px));background:rgba(6,8,11,.96);border:1px solid var(--g);box-shadow:0 0 24px rgba(57,255,136,.18);display:flex;flex-direction:column;animation:in .2s}
+#pn[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#ph{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+#pb{padding:12px 14px;overflow-y:auto}
+h2{font-size:15px;margin:0 0 6px;color:var(--g)}
+.d{color:var(--dim)}.g{color:var(--g)}
+a{color:var(--m)}a:hover{color:var(--g)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:0 7px;margin:2px 4px 2px 0;color:var(--g)}
+.card{border-left:2px solid var(--m);padding:2px 0 2px 12px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin-bottom:8px}
+footer{padding:8px 18px 12px;color:var(--dim);font-size:13px}
+dialog{width:min(900px,94vw);height:88vh;background:var(--bg);color:var(--fg);border:1px solid var(--g);padding:0;flex-direction:column}
+dialog[open]{display:flex}dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog header{border-bottom:1px solid var(--line);padding:8px 12px;align-items:center}
+dialog iframe{flex:1;border:0;background:#fff}dialog p{margin:0;padding:8px 12px;font-size:13px;color:var(--dim)}
+@media(min-width:621px){main.pad{padding-right:min(460px,45vw)}}
+@media(max-width:620px){#pn{left:0;right:0;top:auto;bottom:0;width:auto;max-height:68vh;border-inline:0;border-bottom:0}}
+@media(prefers-reduced-motion:reduce){.pk{display:none}#pn{animation:none}.nd rect{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>El Mehdi Toughzifine</h1><div class="sub" id="sub"></div></div>
+  <button id="lg" type="button">EN</button>
+</header>
+<main><svg id="map" role="group" aria-label="Carte réseau"></svg></main>
+<footer id="ft"></footer>
+<aside id="pn" hidden aria-live="polite"><div id="ph"><span class="d" id="pt"></span><button id="px" type="button">[x]</button></div><div id="pb"></div></aside>
+<dialog id="cvd"><header><span class="g">cv.pdf</span><button id="cvx" type="button">[x]</button></header><iframe id="cvf" title="CV"></iframe><p id="cvh"></p></dialog>
+<script>
+// ====== A MODIFIER ======
+const CFG={
+  mail:"elmehdi.toughzifine@proton.me",
+  linkedin:"https://www.linkedin.com/in/el-mehdi-toughzifine-5bab8a398",
+  github:"https://github.com/elmehdiuotz",
+  cv:"cv.pdf" // le PDF doit s’appeler cv.pdf, dans le même dossier que ce fichier
+};
+// Pour ajouter un projet : copie un bloc { ... } dans PROJECTS et change les textes.
+const PROJECTS=[
+{tools:["Cybersécurité","Anglais","Binôme"],
+ fr:{t:"SAE 11 : hygiène informatique et cybersécurité",d:"Présentation orale en anglais, en binôme, sur l’hygiène informatique et la cybersécurité.",l:"Présenter à l’oral en anglais, vulgariser un sujet technique, travailler en équipe."},
+ en:{t:"SAE 11: IT hygiene and cybersecurity",d:"Oral presentation in English, in pairs, about IT hygiene and cybersecurity.",l:"Presenting in English, explaining a technical topic simply, teamwork."}},
+{tools:["Debian","VirtualBox","Samba","NIS"],
+ fr:{t:"Serveur Samba et NIS sur machines virtuelles Debian",d:"Partage de dossiers avec un serveur Samba (en binôme), puis comptes utilisateurs centralisés avec NIS entre deux machines virtuelles, un serveur et un client.",l:"L’architecture client/serveur et l’administration des utilisateurs sous Linux."},
+ en:{t:"Samba and NIS servers on Debian virtual machines",d:"Shared folders with a Samba server (in pairs), then centralised user accounts with NIS between two virtual machines, one server and one client.",l:"Client/server architecture and user administration on Linux."}},
+{tools:["Python","Client/serveur"],
+ fr:{t:"Bataille navale en Python (client/serveur)",d:"Jeu de bataille navale en Python avec un serveur (bnServer) et un client (bnClient).",l:"Structurer un programme Python et faire communiquer un client et un serveur."},
+ en:{t:"Battleship in Python (client/server)",d:"A battleship game in Python with a server (bnServer) and a client (bnClient).",l:"Structuring a Python program and making a client and a server communicate."}},
+{tools:["Linux","Shell","Bash"],
+ fr:{t:"Scripts shell Linux",d:"Scripts avec boucles while et for, shift, variables d’environnement, statut d’exécution ($?) et un petit jeu interactif (read, clear).",l:"Automatiser des tâches en ligne de commande et vérifier qu’un programme s’est bien exécuté."},
+ en:{t:"Linux shell scripts",d:"Scripts with while and for loops, shift, environment variables, exit status ($?) and a small interactive game (read, clear).",l:"Automating command-line tasks and checking that a program ran correctly."}}
+];
+const T={
+fr:{sub:"Étudiant en BUT Réseaux &amp; Télécommunications · IUT de Béziers",ft:"Clique sur un nœud pour explorer le réseau.",
+ n:{about:"À propos",skills:"Compétences",projects:"Projets",parcours:"Parcours",contact:"Contact",cv:"Mon CV"},
+ about:"Bachelier en Sciences Mathématiques (Agadir, Maroc, mention Bien), je suis en 1re année de BUT Réseaux &amp; Télécommunications à Béziers. J’ai choisi la cybersécurité parce que je veux comprendre comment on protège ce qui nous connecte.<br><br>Je me forme aux réseaux, à Linux, à Python et à l’électronique. Passionné de sport et de mer (surf, pêche), j’y ai appris la patience et la discipline, deux qualités utiles en sécurité informatique.<br><br><span class=d>Je recherche une alternance ou un stage en Télécoms, Réseaux, Sécurité et Virtualisation, et je cherche à échanger avec des professionnels du domaine pour découvrir leurs parcours.</span>",
+ skills:[["Systèmes",["Linux","Shell / Bash","Debian","VirtualBox","Samba","NIS"]],["Programmation",["Python","Scripts shell"]],["Réseaux",["Adressage IP","Client/serveur"]],["Électronique",["Oscilloscope","Circuits RC","Adaptation d’impédance"]],["Cybersécurité",["Hygiène informatique"]],["Langues",["Français C1","Anglais B1"]]],
+ tools:"Outils",learned:"Ce que j’ai appris",
+ parcours:[["2026 - 2029","BUT Réseaux &amp; Télécommunications","IUT de Béziers, Université de Montpellier"],["2026","Baccalauréat Sciences Mathématiques, mention Bien","Agadir, Maroc"],["2025","Brevet, mention Très Bien","Maroc"],["2024 - 2026","Fondateur et gérant de SMELL","Importation et vente de parfums originaux : création de la marque et de son site web, gestion de l’activité en autonomie."],["Étés","Lavage auto, magasin d’électronique (Maroc), guide de surf (Maroc)","2024 à 2026 : conseil aux clients, gestion des marchandises, aide à l’apprentissage du surf."],["Asso.","ADEN-S (association)","Négociation avec des partenaires, conception des affiches et des flyers, prise en charge de la partie informatique."]],
+ cvh:"Le CV ne s’affiche pas ? <a href='"+CFG.cv+"' target='_blank' rel='noopener'>Ouvrir dans un nouvel onglet</a>"},
+en:{sub:"BUT Networks &amp; Telecommunications student · IUT de Béziers",ft:"Click a node to explore the network.",
+ n:{about:"About",skills:"Skills",projects:"Projects",parcours:"Background",contact:"Contact",cv:"My CV"},
+ about:"I hold a Mathematical Sciences baccalaureate (Agadir, Morocco, with honours) and I’m a first-year BUT student in Networks &amp; Telecommunications in Béziers, France. I chose cybersecurity because I want to understand how we protect what connects us.<br><br>I’m learning networking, Linux, Python and electronics. I love sport and the sea (surfing, fishing), which taught me patience and discipline, two useful qualities in IT security.<br><br><span class=d>I’m looking for a work-study placement or an internship in Telecoms, Networks, Security and Virtualisation, and I’d like to talk with professionals in the field to learn about their career paths.</span>",
+ skills:[["Systems",["Linux","Shell / Bash","Debian","VirtualBox","Samba","NIS"]],["Programming",["Python","Shell scripts"]],["Networks",["IP addressing","Client/server"]],["Electronics",["Oscilloscope","RC circuits","Impedance matching"]],["Cybersecurity",["IT hygiene"]],["Languages",["French C1","English B1"]]],
+ tools:"Tools",learned:"What I learned",
+ parcours:[["2026 - 2029","BUT Networks &amp; Telecommunications","IUT de Béziers, University of Montpellier"],["2026","Baccalauréat in Mathematical Sciences, with honours","Agadir, Morocco"],["2025","Brevet, with high honours","Morocco"],["2024 - 2026","Founder and manager of SMELL","Import and sale of original perfumes: created the brand and its website, ran the business independently."],["Summers","Car wash, electronics shop (Morocco), surf guide (Morocco)","2024 to 2026: customer advice, stock handling, helping people learn to surf."],["Asso.","ADEN-S (association)","Negotiating with partners, designing posters and flyers, in charge of the IT side."]],
+ cvh:"CV not showing? <a href='"+CFG.cv+"' target='_blank' rel='noopener'>Open in a new tab</a>"}};
+// ====== CARTE ======
+const NODES=[{id:"about",tag:"PC",ip:"10.0.0.2"},{id:"skills",tag:"SWITCH",ip:"10.0.0.3"},{id:"projects",tag:"SERVER",ip:"10.0.0.4"},{id:"contact",tag:"GATEWAY",ip:"10.0.0.5"},{id:"parcours",tag:"ROUTER",ip:"10.0.0.6"},{id:"cv",tag:"DOC",ip:"10.0.0.7"}];
+const POS={wide:{vb:[800,520],c:[400,260],p:[[400,62],[670,160],[670,360],[400,458],[130,360],[130,160]]},tall:{vb:[400,640],c:[200,320],p:[[200,52],[318,172],[318,468],[200,588],[82,468],[82,172]]}};
+const $=s=>document.querySelector(s),svg=$("#map"),NS="http://www.w3.org/2000/svg";
+let lang=(navigator.language||"fr").startsWith("en")?"en":"fr",cur=null,mode=null;
+const L=()=>T[lang];
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function draw(){
+ mode=matchMedia("(max-width:620px)").matches?"tall":"wide";const P=POS[mode],[W,H]=P.vb,[cx,cy]=P.c;
+ svg.innerHTML="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+ const lk=el("g",{},svg),pk=el("g",{},svg),nodes=el("g",{},svg);
+ P.p.forEach((q,i)=>{const nx=P.p[(i+1)%6];
+  el("line",{class:"lk ring",x1:q[0],y1:q[1],x2:nx[0],y2:nx[1]},lk);
+  el("line",{class:"lk",id:"l-"+NODES[i].id,x1:cx,y1:cy,x2:q[0],y2:q[1]},lk);
+  const c=el("circle",{class:"pk",r:3},pk),m=el("animateMotion",{dur:(3+i*.6)+"s",begin:(i*.5)+"s",repeatCount:"indefinite",path:`M${cx},${cy} L${q[0]},${q[1]}`},c)});
+ const hub=el("g",{class:"hub"},nodes),h=[];for(let a=0;a<6;a++){const r=a*Math.PI/3;h.push((cx+44*Math.cos(r)).toFixed(1)+","+(cy+44*Math.sin(r)).toFixed(1))}
+ el("polygon",{points:h.join(" "),"stroke-width":2},hub);
+ [["El Mehdi",-3,"#39ff88",14],["R&T",14,"#ff4fa3",12]].forEach(t=>{const x=el("text",{x:cx,y:cy+t[1],fill:t[2],"font-size":t[3],"font-weight":700},hub);x.textContent=t[0]});
+ NODES.forEach((n,i)=>{const [x,y]=P.p[i],w=mode=="tall"?136:156,g=el("g",{class:"nd"+(cur==n.id?" sel":""),tabindex:0,role:"button","aria-label":L().n[n.id],"data-id":n.id},nodes);
+  el("rect",{x:x-w/2,y:y-28,width:w,height:56,rx:6},g);
+  [[n.tag,"tg",y-11],[L().n[n.id],"nm",y+6],[n.ip,"ip",y+21]].forEach(t=>{const e=el("text",{class:t[1],x:x-w/2+10,y:t[2]},g);e.textContent=t[0]});
+  g.onclick=()=>open(n.id);g.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();open(n.id)}}});
+ if(cur)$("#l-"+cur)?.classList.add("on")}
+const tags=a=>a.map(t=>`<span class=tag>${t}</span>`).join("");
+const links=()=>`<div class=row><span class=d>mail</span><a href="mailto:${CFG.mail}">${CFG.mail}</a><span class=d>linkedin</span><a href="${CFG.linkedin}" target="_blank" rel="noopener">${CFG.linkedin.replace("https://www.","")}</a><span class=d>github</span><a href="${CFG.github}" target="_blank" rel="noopener">${CFG.github.replace("https://","")}</a></div>`;
+const BODY={
+ about:()=>L().about,
+ skills:()=>`<div class=row>${L().skills.map(s=>`<span class=d>${s[0]}</span><span>${tags(s[1])}</span>`).join("")}</div>`,
+ projects:()=>PROJECTS.map((p,i)=>{const x=p[lang];return `<div class=card><h2>${i+1}. ${x.t}</h2>${x.d}<br><span class=d>${L().tools} :</span> ${tags(p.tools)}<br><span class=d>${L().learned} :</span> ${x.l}</div>`}).join(""),
+ parcours:()=>`<div class=row>${L().parcours.map(p=>`<span class=g>${p[0]}</span><span>${p[1]}<br><span class=d>${p[2]}</span></span>`).join("")}</div>`,
+ contact:()=>links()
+};
+function open(id){
+ if(id=="cv"){cur=id;mark();$("#cvh").innerHTML=L().cvh;$("#cvf").src=CFG.cv;$("#cvd").showModal();return}
+ cur=id;mark();$("#pt").textContent="$ ping "+id+".local  →  "+NODES.find(n=>n.id==id).ip+"  time=1ms";
+ $("#pb").innerHTML=`<h2># ${L().n[id]}</h2>`+BODY[id]();$("#pn").hidden=false;$("main").classList.add("pad");draw();$("#pb").scrollTop=0;$("#px").focus({preventScroll:true})}
+function mark(){document.querySelectorAll(".nd").forEach(n=>n.classList.toggle("sel",n.dataset.id==cur));document.querySelectorAll(".lk").forEach(l=>l.classList.remove("on"));$("#l-"+cur)?.classList.add("on")}
+function close(){$("#pn").hidden=true;$("main").classList.remove("pad");draw();cur=null;mark()}
+function ui(){$("#sub").innerHTML=L().sub;$("#ft").textContent=L().ft;$("#lg").textContent=lang=="fr"?"EN":"FR";document.documentElement.lang=lang;draw();if(cur&&cur!="cv")open(cur)}
+$("#lg").onclick=()=>{lang=lang=="fr"?"en":"fr";ui()};
+$("#px").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#pn").hidden)close()});
+$("#cvx").onclick=()=>$("#cvd").close();
+$("#cvd").addEventListener("click",e=>{if(e.target.id=="cvd")e.target.close()});
+$("#cvd").addEventListener("close",()=>{$("#cvf").src="about:blank";cur=null;mark()});
+matchMedia("(max-width:620px)").addEventListener("change",()=>draw());
+ui();
+</script>
+</body>
+</html>
